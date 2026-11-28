@@ -1,4 +1,4 @@
-# Yatharth Kaushik - Portfolio
+# Yatharth Kaushik - Portfolio Website
 
 ## Run locally
 Open `index.html` in a browser, or run `python -m http.server` in this folder and visit http://localhost:8000.
