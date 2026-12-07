@@ -5,11 +5,23 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // Theme toggle (remembered)
-$('#theme').addEventListener('click', () => {
+const themeBtn = $('#theme');
+const syncThemeIcon = (t) => { themeBtn.textContent = t === 'dark' ? '☀' : '☾'; };
+syncThemeIcon(root.dataset.theme || 'dark');
+themeBtn.addEventListener('click', () => {
   const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = t;
+  syncThemeIcon(t);
   try { localStorage.setItem('theme', t); } catch (e) {}
 });
+
+// Certificate filter tabs
+$$('.filter-tabs .tab').forEach((btn) => btn.addEventListener('click', () => {
+  $$('.filter-tabs .tab').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  $$('#cert-grid .card').forEach((card) => card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f));
+}));
 
 // Mobile menu
 const menu = $('#menu'), burger = $('#burger');
