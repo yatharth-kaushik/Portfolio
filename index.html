@@ -165,34 +165,21 @@
         <div class="wrap">
           <h2 id="projects-h" class="reveal">Projects</h2>
           <div class="grid two">
-            <article class="card project tilt reveal featured">
+            <article class="card project tilt reveal">
               <div class="p-top">
                 <span class="num" aria-hidden="true">01</span
                 ><span class="p-badge">EdTech · AI + Physics</span>
               </div>
               <h3>YK Learn Orbit: JEE Physics Space</h3>
               <p>
-                An interactive JEE Main + Advanced Physics learning platform and
-                structured problem solver combining Groq-based extraction with
-                deterministic Python formula solving and live simulations.
+                Interactive JEE Physics learning platform pairing Groq extraction
+                with Python formula solving and live Canvas simulations.
               </p>
               <ul class="feat">
-                <li>
-                  Accepts typed questions, Ctrl+V screenshots, and drag-and-drop
-                  PDF/image uploads (up to 10 MB)
-                </li>
-                <li>
-                  Groq extracts given values, units, and target; Python routes
-                  to chapter formulas and computes step-by-step working
-                </li>
-                <li>
-                  Interactive Canvas physics simulations with 0.25x–2x speed
-                  controls, vectors, graphs, and parameter sliders
-                </li>
-                <li>
-                  Class 11 chapter formula sheets, multi-language toggle, and
-                  persistent dark/light themes
-                </li>
+                <li>Typed, Ctrl+V screenshot &amp; PDF/image inputs</li>
+                <li>Groq extraction + Python step-by-step solving</li>
+                <li>Canvas simulations with 0.25x–2x speed &amp; vectors</li>
+                <li>Class 11 formula sheets &amp; multi-language UI</li>
               </ul>
               <ul class="tags">
                 <li>HTML</li>
@@ -217,6 +204,9 @@
                   rel="noopener noreferrer"
                   >GitHub</a
                 >
+                <button class="btn detail-btn" type="button" data-project="yklearn">
+                  View Project Details
+                </button>
               </div>
             </article>
             <article class="card project tilt reveal">
@@ -261,6 +251,9 @@
                   rel="noopener noreferrer"
                   >GitHub</a
                 >
+                <button class="btn detail-btn" type="button" data-project="selvi">
+                  View Project Details
+                </button>
               </div>
             </article>
             <article class="card project tilt reveal">
@@ -299,6 +292,9 @@
                   rel="noopener noreferrer"
                   >GitHub</a
                 >
+                <button class="btn detail-btn" type="button" data-project="ams">
+                  View Project Details
+                </button>
               </div>
             </article>
             <article class="card project tilt reveal">
@@ -338,6 +334,9 @@
                   rel="noopener noreferrer"
                   >GitHub</a
                 >
+                <button class="btn detail-btn" type="button" data-project="bank">
+                  View Project Details
+                </button>
               </div>
             </article>
             <article class="card project tilt reveal">
@@ -373,6 +372,9 @@
                   rel="noopener noreferrer"
                   >GitHub</a
                 >
+                <button class="btn detail-btn" type="button" data-project="expense">
+                  View Project Details
+                </button>
               </div>
             </article>
           </div>
@@ -682,6 +684,32 @@
     <footer>
       &copy; 2026 Yatharth Kaushik · <a href="#home">Back to top</a>
     </footer>
+    <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+      <div class="modal-glass">
+        <div class="modal-head">
+          <div>
+            <span id="pm-badge" class="p-badge"></span>
+            <h3 id="pm-title"></h3>
+          </div>
+          <button id="pm-close" class="modal-close" type="button" aria-label="Close project details">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-sec">
+            <h4>About</h4>
+            <p id="pm-about"></p>
+          </div>
+          <div class="modal-sec">
+            <h4>All Features</h4>
+            <ul id="pm-features" class="feat"></ul>
+          </div>
+          <div class="modal-sec">
+            <h4>Technologies Used</h4>
+            <ul id="pm-tech" class="tags"></ul>
+          </div>
+        </div>
+        <div id="pm-actions" class="modal-foot"></div>
+      </div>
+    </div>
     <script src="js/main.js"></script>
   </body>
 </html>

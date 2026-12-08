@@ -23,6 +23,118 @@ $$('.filter-tabs .tab').forEach((btn) => btn.addEventListener('click', () => {
   $$('#cert-grid .card').forEach((card) => card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f));
 }));
 
+// Project Details Glassmorphic Modal
+const PROJECTS_DATA = {
+  yklearn: {
+    badge: 'EdTech · AI + Physics',
+    title: 'YK Learn Orbit: JEE Physics Space',
+    live: 'https://yklearn-orbit.vercel.app/',
+    repo: 'https://github.com/yatharth-kaushik/yk-learn-orbit',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Python', 'Groq API', 'HTML5 Canvas'],
+    about: 'A JEE Main + Advanced Physics learning workspace built to teach the reasoning behind every problem—highlighting given values, units, formulas, and step-by-step working rather than only the final answer.',
+    features: [
+      'Animated orbital intro screen with Skip Intro option',
+      'Quick Solve desk accepting typed questions, Ctrl+V screenshot/text paste, and drag-and-drop PDF or image uploads (up to 10 MB)',
+      'Hybrid Groq + Python pipeline: Groq extracts language, topic, given values with units, and target; Python routes to coded Physics chapter classes for deterministic solving',
+      'Class 11 chapter workspace with quick Continue cards, example prompts (e.g. Projectile Motion), and Important Formula sheets (Class 12 marked Coming Soon)',
+      'Interactive Canvas physics simulations with 0.25x–2x playback speed, Vectors & Graphs toggles, and parameter sliders',
+      'Multi-language toggle (EN) and persistent dark/light theme switcher',
+      'Responsive mobile bottom navigation bar and drawer menu'
+    ]
+  },
+  selvi: {
+    badge: 'AI Assistant',
+    title: 'Selvi: AI Chat Assistant',
+    live: 'https://selviai.vercel.app/',
+    repo: 'https://github.com/yatharth-kaushik/SelviAi',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Groq API', 'Web Speech API'],
+    about: 'A conversational AI web application featuring a cinematic Three.js 3D orb landing intro, authentication UI, and a floating pill composer built for fast everyday AI workflows.',
+    features: [
+      'Cinematic Three.js 3D orb landing animation with Skip Intro and tap-to-hear voice greeting',
+      'Login / Sign Up tabs (compatible with browser password managers) and Google Sign-In integration',
+      'Switchable Groq LLM models (GPT-OSS 120B / 20B) with live Current Model status card and memory-only API key handling',
+      'Floating pill composer with New Chat, multi-line input, and one-click Prompt Polish',
+      'File and screenshot attachments supporting .txt, .md, .py, .js, .ts, .jsx, .tsx, .html, .css, .json, .csv, and images',
+      'Microphone voice input and spoken AI replies via browser Speech Synthesis API',
+      'Slash command menu and Ctrl+K Command Palette (theme, model, voice, export, new chat)',
+      'Slide-over Settings & Explore drawer plus Dark/Light theme toggle'
+    ]
+  },
+  ams: {
+    badge: 'EdTech · Web App',
+    title: 'Attendance Management System',
+    live: 'https://attendance-management-sytem-ams.netlify.app/',
+    repo: 'https://github.com/yatharth-kaushik/Attendance-Management-System-Web-App',
+    tech: ['HTML', 'CSS', 'Vanilla JS', 'LocalStorage'],
+    about: 'An admin-authenticated Attendance Management System (AMS) with a multi-view sidebar workspace for managing students, subjects, daily attendance, and printable reports.',
+    features: [
+      'Admin login authentication gate with validation and logout support',
+      'Collapsible responsive sidebar with Dashboard, Students, Mark Attendance, Attendance Records, and Student Records pages',
+      'Live Dashboard summary cards showing Total Students, Total Subjects, and Today’s Attendance',
+      'Full student create, read, update, and delete (CRUD) management',
+      'Subject-wise daily attendance marking workflow',
+      'Filterable attendance records and individual student history views',
+      'One-click CSV export and printable student attendance reports'
+    ]
+  },
+  bank: {
+    badge: 'FinTech · Web App',
+    title: 'MyBank: Banking System',
+    live: 'https://banking-system-bs.netlify.app/',
+    repo: 'https://github.com/yatharth-kaushik/Banking-System-Web-App',
+    tech: ['HTML', 'CSS', 'Vanilla JS', 'LocalStorage'],
+    about: 'A glassmorphic digital banking web application (MyBank) featuring animated auth pages, 4-digit PIN security, and real-time account operations stored locally in the browser.',
+    features: [
+      'Glassmorphic Login and Create Account pages with animated background shapes',
+      'Instant account registration with holder name and 4-digit numeric PIN authentication',
+      'Deposits, withdrawals, and instant fund transfers with input validation',
+      'Live account dashboard displaying current balance and transaction history',
+      'Toast notification system for instant feedback on every banking action',
+      'Persistent client-side storage using browser LocalStorage'
+    ]
+  },
+  expense: {
+    badge: 'Productivity · Analytics',
+    title: 'Personal Expense Tracker',
+    live: 'https://personal-expense-tracker-pes.netlify.app/',
+    repo: 'https://github.com/yatharth-kaushik/Personal-Expense-Tracker-Web-App',
+    tech: ['HTML', 'CSS', 'Vanilla JS', 'LocalStorage'],
+    about: 'A personal finance dashboard with multi-page sidebar navigation built to record daily expenses, analyze monthly and category spending, and export financial logs.',
+    features: [
+      'Personalized time-of-day greeting with live date indicator and total spending summary cards',
+      'Multi-view sidebar navigation: Dashboard, All Expenses, Add Expense, Monthly Summary, Category Analysis, and Settings',
+      'Full expense CRUD (add, edit, delete) with instant search and category/date filtering',
+      'Custom-built visual charts for monthly trends and category-wise spending analysis',
+      'One-click CSV export and LocalStorage data persistence',
+      'Persistent Dark / Light theme toggle in both desktop sidebar and mobile header'
+    ]
+  }
+};
+
+const modal = $('#project-modal');
+const closeModal = () => {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { if (!modal.classList.contains('open')) modal.hidden = true; }, 220);
+};
+const openModal = (key) => {
+  const p = PROJECTS_DATA[key];
+  if (!p) return;
+  $('#pm-badge').textContent = p.badge;
+  $('#pm-title').textContent = p.title;
+  $('#pm-about').textContent = p.about;
+  $('#pm-features').innerHTML = p.features.map((f) => `<li>${f}</li>`).join('');
+  $('#pm-tech').innerHTML = p.tech.map((t) => `<li>${t}</li>`).join('');
+  $('#pm-actions').innerHTML = `<a class="btn" href="${p.live}" target="_blank" rel="noopener noreferrer">Live Demo</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
+  modal.hidden = false;
+  requestAnimationFrame(() => modal.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+};
+$$('[data-project]').forEach((btn) => btn.addEventListener('click', () => openModal(btn.dataset.project)));
+$('#pm-close').addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
 // Mobile menu
 const menu = $('#menu'), burger = $('#burger');
 const setMenu = (open) => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
