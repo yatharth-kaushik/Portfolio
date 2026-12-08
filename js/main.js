@@ -30,16 +30,17 @@ const PROJECTS_DATA = {
     title: 'YK Learn Orbit: JEE Physics Space',
     live: 'https://yklearn-orbit.vercel.app/',
     repo: 'https://github.com/yatharth-kaushik/yk-learn-orbit',
-    tech: ['HTML', 'CSS', 'JavaScript', 'Python', 'Groq API', 'HTML5 Canvas'],
-    about: 'A JEE Main + Advanced Physics learning workspace built to teach the reasoning behind every problem—highlighting given values, units, formulas, and step-by-step working rather than only the final answer.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Python', 'SymPy', 'PyMuPDF / pypdf', 'Groq API', 'WebGL', 'HTML5 Canvas', 'Render + Vercel'],
+    about: 'A full-stack JEE Main + Advanced Physics learning space combining a 2-stage AI + symbolic Python/SymPy solver, all 14 Class 11 chapters with 3D flip flashcards, real-time Canvas physics simulations, WebGL cosmic visuals, and bilingual EN/HI support.',
     features: [
-      'Animated orbital intro screen with Skip Intro option',
-      'Quick Solve desk accepting typed questions, Ctrl+V screenshot/text paste, and drag-and-drop PDF or image uploads (up to 10 MB)',
-      'Hybrid Groq + Python pipeline: Groq extracts language, topic, given values with units, and target; Python routes to coded Physics chapter classes for deterministic solving',
-      'Class 11 chapter workspace with quick Continue cards, example prompts (e.g. Projectile Motion), and Important Formula sheets (Class 12 marked Coming Soon)',
-      'Interactive Canvas physics simulations with 0.25x–2x playback speed, Vectors & Graphs toggles, and parameter sliders',
-      'Multi-language toggle (EN) and persistent dark/light theme switcher',
-      'Responsive mobile bottom navigation bar and drawer menu'
+      'Multimodal Quick Solve: Type/paste Physics problems, drag-and-drop up to 4 files (images/PDFs up to 10 MB each), or paste screenshots via Ctrl+V; PDFs parsed for both text (pypdf) and page images (PyMuPDF)',
+      '2-Stage Hybrid Pipeline (groq_bridge.py + core.py): AI extracts chapter, topic, given quantities, and target symbols; Python + SymPy executes deterministic chapter functions (e.g. atwood_machine, Work_done_variable, x_from_v) to avoid LLM arithmetic errors',
+      'Auto Unit & Constant Handling: Normalizes SI units and angles (deg → rad) and injects constants (g, G, R, k_B, N_A, P_atm, σ)',
+      'Step-by-Step Math Rendering: Given chips, Find targets, Gold Answer card, numbered solution steps (Formula, Rearrange, Substitute, Simplify, Result, Integration, Limits) with stacked fractions & Greek/vector symbols, plus Try similar & Save to revise (localStorage)',
+      'Complete Class 11 Curriculum (14 Chapters): Searchable browser, Formula Sheets, 3D Flip Flashcards, Simulation links, and Home Discovery Cards (Continue, 20 shuffled JEE Examples, Important Formula)',
+      'Interactive Physics Simulations Lab: Real-time HTML5 Canvas labs with 280ms input tweening — Vernier Calipers, Screw Gauge, Double Wedge, Pendulum in Lift, Elastic/Inelastic/Oblique Collisions, and 7 Moment of Inertia Shapes',
+      'Accretion UI, WebGL & Bilingual (EN/HI): WebGL cosmic intro & mouse-reactive black-hole solve vortex, Dark/Light Accretion themes, EN/HI toggle, and responsive mobile drawer/bottom bar',
+      'Production Split Architecture: ThreadingHTTPServer (app_server.py) with POST /api/solve, GET /health, CORS, and Vercel Frontend + Render Backend wake-up ping'
     ]
   },
   selvi: {
@@ -47,17 +48,14 @@ const PROJECTS_DATA = {
     title: 'Selvi: AI Chat Assistant',
     live: 'https://selviai.vercel.app/',
     repo: 'https://github.com/yatharth-kaushik/SelviAi',
-    tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Groq API', 'Web Speech API'],
-    about: 'A conversational AI web application featuring a cinematic Three.js 3D orb landing intro, authentication UI, and a floating pill composer built for fast everyday AI workflows.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Python', 'Vercel Serverless', 'Groq / OpenAI / Gemini', 'edge-tts', 'Google Identity Services'],
+    about: 'A full-stack conversational AI web app featuring a dual-theme floating 3D-styled glass "S" orb UI, multi-provider LLM streaming (Groq, OpenAI, Gemini), neural bilingual TTS (Swara/Madhur/Ava/Emma), Live Voice Call mode, sandboxed HTML/SVG previews, and serverless rate-limited APIs.',
     features: [
-      'Cinematic Three.js 3D orb landing animation with Skip Intro and tap-to-hear voice greeting',
-      'Login / Sign Up tabs (compatible with browser password managers) and Google Sign-In integration',
-      'Switchable Groq LLM models (GPT-OSS 120B / 20B) with live Current Model status card and memory-only API key handling',
-      'Floating pill composer with New Chat, multi-line input, and one-click Prompt Polish',
-      'File and screenshot attachments supporting .txt, .md, .py, .js, .ts, .jsx, .tsx, .html, .css, .json, .csv, and images',
-      'Microphone voice input and spoken AI replies via browser Speech Synthesis API',
-      'Slash command menu and Ctrl+K Command Palette (theme, model, voice, export, new chat)',
-      'Slide-over Settings & Explore drawer plus Dark/Light theme toggle'
+      'Dual-Theme Floating Orb UI: Dark Cosmic Obsidian & Light Lavender-Ivory themes, Cyber Sri Yantra emblem, reactive glass "S" orb (idle, thinking, speaking, listening), and 4 preloaded Swara MP3 intro clips with FLIP glide skip',
+      'Multi-Provider AI & BYOK Auto-Detection: Out-of-the-box /api/chat proxy plus Bring Your Own Key (gsk_ → Groq, sk- → OpenAI, AIza → Gemini) supporting GPT-OSS 120B/20B, Llama 3.3 70B, GPT-4o, o4-mini, and Gemini 2.5 Flash/Pro with real-time SSE streaming',
+      'Neural Bilingual TTS & Live Call (api/tts.py): edge-tts voices (Swara, Ava, Emma, Neerja, Madhur) with browser fallback, smart Hinglish-to-Devanagari TTS normalization, mic voice input, and hands-free Live Voice Call loop',
+      'Chat Power Features: Markdown + scrollable code blocks with Copy & live sandboxed HTML/SVG ▶ Preview, file/image attachments (vision routing), ✨ Prompt Polish, Slash Commands (/hindi, /hinglish, /explain, /fix, /roast, /summarize), Ctrl+K Command Palette, Personas, and .md Export',
+      'Auth, Security & Hosting: Google Sign-In & Guest mode, Profile drawer with custom photo upload, RAM-only session privacy, per-IP sliding-window rate limiting (20 req/60s), and native Vercel Python serverless functions (api/chat.py, api/tts.py)'
     ]
   },
   ams: {
@@ -65,16 +63,16 @@ const PROJECTS_DATA = {
     title: 'Attendance Management System',
     live: 'https://attendance-management-sytem-ams.netlify.app/',
     repo: 'https://github.com/yatharth-kaushik/Attendance-Management-System-Web-App',
-    tech: ['HTML', 'CSS', 'Vanilla JS', 'LocalStorage'],
-    about: 'An admin-authenticated Attendance Management System (AMS) with a multi-view sidebar workspace for managing students, subjects, daily attendance, and printable reports.',
+    tech: ['HTML5', 'CSS3', 'Vanilla JS', 'LocalStorage', 'CSS Print (@media print)'],
+    about: 'A full-featured, admin-authenticated Attendance Management System (AMS) with a dark indigo sidebar, frosted-glass sticky header, real-time KPI analytics, cascade-safe CRUD, dual-mode CSV export, isolated print reports, and XSS-sanitized DOM rendering.',
     features: [
-      'Admin login authentication gate with validation and logout support',
-      'Collapsible responsive sidebar with Dashboard, Students, Mark Attendance, Attendance Records, and Student Records pages',
-      'Live Dashboard summary cards showing Total Students, Total Subjects, and Today’s Attendance',
-      'Full student create, read, update, and delete (CRUD) management',
-      'Subject-wise daily attendance marking workflow',
-      'Filterable attendance records and individual student history views',
-      'One-click CSV export and printable student attendance reports'
+      'Authentication Flow: Admin login gate toggling #loginPage and #app via isLoggedIn(), inline error & 3s toast feedback, and clean form reset on logout',
+      'Real-Time KPI Dashboard: Dynamic cards from localStorage — Total Students, Total Subjects (12 configured), Today’s Attendance %, and Overall Attendance %',
+      'Student Management: Unique case-insensitive roll validation (findStudentByRoll()), simultaneous Branch/Roll/Name filtering, Edit modal with locked roll number, and cascade delete (deleteStudent(id))',
+      'Mark Attendance: DD-MM-YYYY date badge, pre-fill & duplicate-safe re-editing via findAttendanceRecord(), Mark All Present / Absent bulk controls, and full selection validation',
+      'Dual-Mode Records & CSV Export: Aggregate (per-subject totals) & Detailed (newest-first via parseDMY()) views with 5 live filters + Clear Filters, and Blob CSV export (exportRecordsToCSV()) with quote escaping',
+      'Individual Student Report & Print Isolation: Exact roll lookup with 3-tier breakdown across 12 subjects and @media print isolation hiding navigation so only #printArea prints',
+      'Security & Architecture: escapeHtml() XSS sanitization on all dynamic HTML, subtle @keyframes animations, and modular localStorage functions ready for REST API swap'
     ]
   },
   bank: {
@@ -82,15 +80,14 @@ const PROJECTS_DATA = {
     title: 'MyBank: Banking System',
     live: 'https://banking-system-bs.netlify.app/',
     repo: 'https://github.com/yatharth-kaushik/Banking-System-Web-App',
-    tech: ['HTML', 'CSS', 'Vanilla JS', 'LocalStorage'],
-    about: 'A glassmorphic digital banking web application (MyBank) featuring animated auth pages, 4-digit PIN security, and real-time account operations stored locally in the browser.',
+    tech: ['HTML5', 'CSS3', 'Vanilla JS', 'LocalStorage', 'Intl / en-IN Formatting'],
+    about: 'A full-featured glassmorphic digital banking web app (MyBank) featuring collision-free 10-digit account generation, 4-digit PIN security, atomic dual-account fund transfers, overdraft protection, real-time en-IN INR formatting, and complete transaction ledgers.',
     features: [
-      'Glassmorphic Login and Create Account pages with animated background shapes',
-      'Instant account registration with holder name and 4-digit numeric PIN authentication',
-      'Deposits, withdrawals, and instant fund transfers with input validation',
-      'Live account dashboard displaying current balance and transaction history',
-      'Toast notification system for instant feedback on every banking action',
-      'Persistent client-side storage using browser LocalStorage'
+      'Onboarding & Auth: Collision-free 10-digit account creation (generateAccountNumber()), 4-digit PIN validation (/^\\d{4}$/), session persistence via getCurrentUser(), and real-time numeric input sanitization (/\\D/g)',
+      'Dashboard Overview: Personalized greeting with 4 live KPI cards — Current Balance (en-IN INR via formatCurrency()), Total Deposits, Total Withdrawals, and Total Transactions — plus Quick Actions & 5 most recent transactions',
+      'Core Banking Operations: Dedicated Check Balance, Deposit Money (> 0, logs balanceAfter), and Withdraw Money with overdraft protection ("Insufficient Balance!" error toast)',
+      'Atomic Fund Transfers: Validates 10-digit recipient account, blocks self-transfers, verifies balance & recipient, and writes paired ledger entries ("Transfer Sent" & "Transfer Received")',
+      'Transaction History & Profile: Newest-first chronological ledger with color-coded Type badges & en-IN timestamps, initial-letter Account Details card, and Change PIN verification persisted to mybank_accounts'
     ]
   },
   expense: {
@@ -98,15 +95,14 @@ const PROJECTS_DATA = {
     title: 'Personal Expense Tracker',
     live: 'https://personal-expense-tracker-pes.netlify.app/',
     repo: 'https://github.com/yatharth-kaushik/Personal-Expense-Tracker-Web-App',
-    tech: ['HTML', 'CSS', 'Vanilla JS', 'LocalStorage'],
-    about: 'A personal finance dashboard with multi-page sidebar navigation built to record daily expenses, analyze monthly and category spending, and export financial logs.',
+    tech: ['HTML5', 'CSS3 (Conic Donut & Bar Charts)', 'Vanilla JS', 'LocalStorage', 'Intl / en-IN Formatting'],
+    about: 'A multi-view personal finance dashboard featuring pure CSS 12-month bar charts and conic-gradient donut analytics, multi-criteria filtering, contiguous ID renumbering, CSV export, and 3-way synchronized light/dark theming.',
     features: [
-      'Personalized time-of-day greeting with live date indicator and total spending summary cards',
-      'Multi-view sidebar navigation: Dashboard, All Expenses, Add Expense, Monthly Summary, Category Analysis, and Settings',
-      'Full expense CRUD (add, edit, delete) with instant search and category/date filtering',
-      'Custom-built visual charts for monthly trends and category-wise spending analysis',
-      'One-click CSV export and LocalStorage data persistence',
-      'Persistent Dark / Light theme toggle in both desktop sidebar and mobile header'
+      'Dashboard: Time-of-day greeting (renderGreeting()), 4 KPI cards via calculateOverallStats() (Total Spending in en-IN INR, This Month, Number of Expenses, Average Expense), plus 5 most recent entries & top 5 categories',
+      'Expense Management: Prefilled todayISO() form with custom .field-error validation, chained search + Category/Month/Year + Min/Max Amount filters, Edit modal, and sequential ID renumbering on delete',
+      'Monthly Summary: Period selector with 5-card metrics (Total, Count, Average, Highest, Lowest) and a pure CSS 12-Month Bar Chart (renderMonthlyBarChart()) with proportional scaling & .active-bar highlight',
+      'Category Analysis: Pure CSS conic-gradient Donut Chart (renderDonutChart()) with grand total hole overlay, color-coded legend, and all 9 categories with animated .progress-fill bars',
+      'Settings & Data Portability: 3-way synced Dark/Light mode (applyTheme()), quote-escaped CSV export (exportExpensesToCSV()), and Clear All Data confirmation via #deleteModal'
     ]
   }
 };
