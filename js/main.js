@@ -62,7 +62,7 @@ const PROJECTS_DATA = {
   ams: {
     badge: 'EdTech · Web App',
     title: 'Attendance Management System',
-    live: 'https://attendance-management-sytem-ams.netlify.app/',
+    live: 'https://attendnace-system.vercel.app/',
     repo: 'https://github.com/yatharth-kaushik/Attendance-Management-System-Web-App',
     tech: ['HTML5', 'CSS3', 'Vanilla JS', 'LocalStorage', 'CSS @media print'],
     about: 'An admin-authenticated Attendance Management System (AMS) with a dark indigo sidebar, frosted-glass sticky header, real-time KPI analytics, cascade-safe CRUD, dual-mode CSV export, isolated print reports, and XSS-sanitized DOM rendering.',
