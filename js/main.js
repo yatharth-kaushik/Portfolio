@@ -78,7 +78,7 @@ const PROJECTS_DATA = {
   bank: {
     badge: 'FinTech · Web App',
     title: 'MyBank: Banking System',
-    live: 'https://banking-system-bs.netlify.app/',
+    live: 'https://yk-bank.vercel.app/',
     repo: 'https://github.com/yatharth-kaushik/Banking-System-Web-App',
     tech: ['HTML5', 'CSS3', 'Vanilla JS', 'LocalStorage', 'Intl / en-IN Formatting'],
     about: 'A glassmorphic digital banking web app (MyBank) featuring collision-free 10-digit account generation, 4-digit PIN security, atomic dual-account fund transfers, overdraft protection, real-time en-IN INR formatting, and complete transaction ledgers.',
@@ -93,7 +93,7 @@ const PROJECTS_DATA = {
   expense: {
     badge: 'Productivity · Analytics',
     title: 'Personal Expense Tracker',
-    live: 'https://personal-expense-tracker-pes.netlify.app/',
+    live: 'https://yk-expense-tracker.vercel.app/',
     repo: 'https://github.com/yatharth-kaushik/Personal-Expense-Tracker-Web-App',
     tech: ['HTML5', 'CSS3 (Conic Donut & Bar Charts)', 'Vanilla JS', 'LocalStorage', 'Intl / en-IN Formatting'],
     about: 'A multi-view personal finance dashboard featuring pure CSS 12-month bar charts and conic-gradient donut analytics, multi-criteria filtering, contiguous ID renumbering, CSV export, and 3-way synchronized light/dark theming.',
