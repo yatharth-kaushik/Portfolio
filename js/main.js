@@ -25,6 +25,21 @@ $$('.filter-tabs .tab').forEach((btn) => btn.addEventListener('click', () => {
 
 // Project Details Glassmorphic Modal (Style 1 · Frosted Bento)
 const PROJECTS_DATA = {
+  iitjam: {
+    badge: 'EdTech · Next.js + AI Proctoring',
+    title: 'IIT JAM Ranker: Proctored CBT Portal',
+    live: 'https://iitjam-ranker.vercel.app/',
+    tech: ['Next.js 15', 'React 19', 'TypeScript 5', 'Tailwind CSS 3', 'NextAuth.js v4', 'Neon PostgreSQL', 'SQLite (node:sqlite)', 'TensorFlow.js (COCO-SSD)', 'Recharts', 'KaTeX'],
+    about: 'A full-stack, AI-proctored Computer-Based Test (CBT) and preparation portal built for IIT JAM aspirants (live with Biotechnology BT; PH, CY, MA upcoming), featuring an official 3-section exam engine, real-time webcam proctoring, 1,200+ curated questions, and cross-device cloud sync.',
+    features: [
+      { icon: '🖥️', name: 'Official IIT JAM CBT Engine', desc: 'Exact 3-section structure — Section A (MCQ), Section B (MSQ), Section C (NAT) — with official marking rules, countdown timer, palette states, diagram zoom, Virtual Scientific Calculator, and KaTeX + matrix/match-table rendering.' },
+      { icon: '📹', name: 'AI Webcam & Exam Proctoring', desc: 'Client-side TensorFlow.js (COCO-SSD) person & mobile phone detection, 3-warning no-person auto-submit, tab-switch detection, mandatory fullscreen lock, back-button guard, and pagehide sendBeacon auto-submit.' },
+      { icon: '📝', name: 'Qualifier, Mocks, PYQs & Topic Tests', desc: 'Mandatory Qualifier (≥45% pass) unlocking Full-Length Tests #1–#10, 300 audited BT PYQs (2022–2026) in 180-min CBT mode, and randomized Topic-Wise Practice (10 topics × 90 Qs = 900 Qs) across 4 difficulty levels.' },
+      { icon: '📈', name: 'Performance Dashboard & Review', desc: 'KPI summary cards, Recharts Score Progression chart, Strong & Weak Topics tracker, Test History table, and question-by-question post-test analysis.' },
+      { icon: '🔐', name: 'Study Resources & Cloud Sync', desc: 'Searchable, bookmarkable Formula Sheets, Syllabus & Exam Pattern guides, NextAuth.js (Google OAuth + bcryptjs Credentials) with 256×256 JPEG profile sync on Neon PostgreSQL / SQLite.' },
+      { icon: '📱', name: 'Responsive UI & Desktop Test Guard', desc: '5-tab mobile bottom navigation for browsing and analytics, paired with MobileTestGuardModal prompting laptop/PC use when launching proctored CBT exams.' }
+    ]
+  },
   yklearn: {
     badge: 'EdTech · AI + Physics',
     title: 'YK Learn Orbit: JEE Physics Space',
@@ -121,7 +136,7 @@ const openModal = (key) => {
   $('#pm-about').textContent = p.about;
   $('#pm-features').innerHTML = p.features.map((f) => `<div class="bento-item"><div class="bento-title">${f.icon} ${f.name}</div><p class="bento-desc">${f.desc}</p></div>`).join('');
   $('#pm-tech').innerHTML = p.tech.map((t) => `<li>${t}</li>`).join('');
-  $('#pm-actions').innerHTML = `<a class="btn" href="${p.live}" target="_blank" rel="noopener noreferrer">Live Demo</a><a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
+  $('#pm-actions').innerHTML = `<a class="btn" href="${p.live}" target="_blank" rel="noopener noreferrer">Live Demo</a>${p.repo ? `<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}`;
   modal.hidden = false;
   requestAnimationFrame(() => modal.classList.add('open'));
   document.body.style.overflow = 'hidden';
