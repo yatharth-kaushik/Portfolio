@@ -132,6 +132,7 @@ h1{font-size:clamp(40px,9.5vw,98px);letter-spacing:-.03em;background:linear-grad
 .chips,.tags{display:flex;flex-wrap:wrap;gap:8px}
 .chips li,.tags li{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:12.5px;color:var(--text);background:color-mix(in srgb,var(--bg-sec) 60%,transparent);transition:transform .2s,border-color .2s,color .2s}
 .chips li img{width:16px;height:16px;object-fit:contain;flex-shrink:0;display:block}
+.chip-icon{color:var(--a);font-size:14px;line-height:1;display:inline-grid;place-items:center;width:16px;height:16px}
 .chips li:hover,.tags li:hover{transform:translateY(-2px);border-color:var(--a);color:var(--accent)}
 
 /* Services / What I Do */
