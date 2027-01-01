@@ -170,8 +170,9 @@
         <div class="wrap">
           <h2 id="projects-h" class="reveal">Projects</h2>
           <div class="grid two">
-            <article class="card project tilt reveal">
-              <div class="p-top">
+            <article class="card project tilt reveal featured-trace">
+              <div class="p-top has-banner">
+                <img src="assets/banners/iitjam.jpg" alt="IIT JAM Ranker preview banner" loading="lazy" />
                 <span class="num" aria-hidden="true">01</span
                 ><span class="p-badge">EdTech · Next.js + AI Proctoring</span>
               </div>
@@ -208,7 +209,8 @@
               </div>
             </article>
             <article class="card project tilt reveal">
-              <div class="p-top">
+              <div class="p-top has-banner">
+                <img src="assets/banners/yklearn.jpg" alt="YK Learn Orbit preview banner" loading="lazy" />
                 <span class="num" aria-hidden="true">02</span
                 ><span class="p-badge">EdTech · AI + Physics</span>
               </div>
@@ -252,7 +254,8 @@
               </div>
             </article>
             <article class="card project tilt reveal">
-              <div class="p-top">
+              <div class="p-top has-banner">
+                <img src="assets/banners/selvi.jpg" alt="Selvi AI preview banner" loading="lazy" />
                 <span class="num" aria-hidden="true">03</span
                 ><span class="p-badge">AI Assistant</span>
               </div>
@@ -299,7 +302,8 @@
               </div>
             </article>
             <article class="card project tilt reveal">
-              <div class="p-top">
+              <div class="p-top has-banner">
+                <img src="assets/banners/attendance.jpg" alt="Attendance Management System preview banner" loading="lazy" />
                 <span class="num" aria-hidden="true">04</span
                 ><span class="p-badge">EdTech · Web App</span>
               </div>
@@ -340,7 +344,8 @@
               </div>
             </article>
             <article class="card project tilt reveal">
-              <div class="p-top">
+              <div class="p-top has-banner">
+                <img src="assets/banners/mybank.jpg" alt="MyBank Banking System preview banner" loading="lazy" />
                 <span class="num" aria-hidden="true">05</span
                 ><span class="p-badge">FinTech · Web App</span>
               </div>
@@ -382,7 +387,8 @@
               </div>
             </article>
             <article class="card project tilt reveal">
-              <div class="p-top">
+              <div class="p-top has-banner">
+                <img src="assets/banners/expense.jpg" alt="Personal Expense Tracker preview banner" loading="lazy" />
                 <span class="num" aria-hidden="true">06</span
                 ><span class="p-badge">Productivity · Analytics</span>
               </div>
@@ -422,12 +428,34 @@
           </div>
         </div>
       </section>
+      <section id="services" aria-labelledby="services-h">
+        <div class="wrap">
+          <h2 id="services-h" class="reveal">What I Do</h2>
+          <div class="grid three">
+            <article class="card service-card reveal">
+              <span class="svc-icon" aria-hidden="true">⚡</span>
+              <h3>Web Development</h3>
+              <p>Building fast, responsive, full-stack web apps with Next.js, React, TypeScript, and clean vanilla JavaScript.</p>
+            </article>
+            <article class="card service-card reveal">
+              <span class="svc-icon" aria-hidden="true">🎨</span>
+              <h3>UI/UX Design</h3>
+              <p>Crafting modern editorial interfaces, glassmorphic details, accessible contrast, and smooth micro-interactions.</p>
+            </article>
+            <article class="card service-card reveal">
+              <span class="svc-icon" aria-hidden="true">🧠</span>
+              <h3>Problem Solving</h3>
+              <p>Designing hybrid AI + Python/SymPy tools, automated workflows, and real-time analytics dashboards.</p>
+            </article>
+          </div>
+        </div>
+      </section>
       <section id="education" aria-labelledby="education-h">
         <div class="wrap">
-          <h2 id="education-h" class="reveal">Education</h2>
-          <ol class="timeline">
+          <h2 id="education-h" class="reveal">My Journey</h2>
+          <ol class="timeline h-timeline">
             <li class="reveal">
-              <time>Expected 2029</time>
+              <time>2025 – 2029</time>
               <h3>BTech, Computer Science and Engineering</h3>
               <p>NGF College of Engineering and Technology</p>
             </li>
@@ -484,6 +512,7 @@
             role="tablist"
             aria-label="Filter certificates"
           >
+            <span class="pill-bg" id="cert-pill-bg" aria-hidden="true"></span>
             <button class="tab active" type="button" data-filter="all">
               All</button
             ><button class="tab" type="button" data-filter="programming">
@@ -695,61 +724,114 @@
       <section id="contact" aria-labelledby="contact-h">
         <div class="wrap">
           <h2 id="contact-h" class="reveal">Get in touch</h2>
-          <div class="card contact reveal">
-            <p>Open to internship opportunities.</p>
-            <a class="mail" href="mailto:yatharth1804kaushik@gmail.com"
-              >yatharth1804kaushik@gmail.com</a
-            >
-            <div class="actions">
-              <a
-                class="btn magnetic"
-                href="mailto:yatharth1804kaushik@gmail.com"
-                >Send an email</a
-              ><a
-                class="btn ghost"
-                href="https://github.com/yatharth-kaushik"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub profile</a
-              ><a
-                class="btn ghost"
-                href="https://www.linkedin.com/in/yatharth-kaushik-195903452/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
+          <div class="card contact contact-grid reveal">
+            <div class="contact-info">
+              <p class="contact-lead">Have a project or internship in mind? Let's build something great together.</p>
+              <a class="mail" href="mailto:yatharth1804kaushik@gmail.com"
+                >yatharth1804kaushik@gmail.com</a
               >
+              <div class="actions">
+                <a
+                  class="btn ghost"
+                  href="https://github.com/yatharth-kaushik"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+                ><a
+                  class="btn ghost"
+                  href="https://www.linkedin.com/in/yatharth-kaushik-195903452/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn</a
+                ><a
+                  class="btn ghost"
+                  href="mailto:yatharth1804kaushik@gmail.com"
+                  >Email</a
+                >
+              </div>
             </div>
+            <form id="contact-form" class="contact-form" novalidate>
+              <label>
+                <span>Name</span>
+                <input id="cf-name" type="text" placeholder="Your name" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input id="cf-email" type="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                <span>Message</span>
+                <textarea id="cf-msg" rows="3" placeholder="Tell me about your idea or role..." required></textarea>
+              </label>
+              <div class="cf-foot">
+                <button class="btn magnetic" type="submit">Send Message →</button>
+                <span id="cf-status" class="cf-status" aria-live="polite"></span>
+              </div>
+            </form>
           </div>
         </div>
       </section>
     </main>
-    <footer>
-      &copy; 2026 Yatharth Kaushik · <a href="#home">Back to top</a>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a class="logo" href="#home">YK<i>.</i></a>
+          <span>Code • Learn • Innovate</span>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#services">What I Do</a>
+          <a href="#education">Journey</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-meta">
+          <span>&copy; <span id="year">2027</span> Yatharth Kaushik</span>
+          <a class="btn ghost top-btn" href="#home" aria-label="Back to top">↑ Top</a>
+        </div>
+      </div>
     </footer>
-    <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
-      <div class="modal-glass">
+    <div id="project-modal" class="modal-backdrop mode-blur" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+      <div class="modal-editorial">
         <div class="modal-head">
-          <div>
-            <span id="pm-badge" class="p-badge"></span>
+          <div class="modal-head-info">
+            <div id="pm-eyebrow" class="modal-eyebrow"></div>
             <h3 id="pm-title"></h3>
+            <p id="pm-tagline" class="modal-tagline"></p>
           </div>
           <button id="pm-close" class="modal-close" type="button" aria-label="Close project details">&times;</button>
         </div>
         <div class="modal-body">
-          <div class="about-bento">
-            <h4>📖 About</h4>
-            <p id="pm-about"></p>
+          <div id="pm-gallery" class="modal-gallery" hidden>
+            <div class="shot-carousel">
+              <a id="pm-shot-link" href="#" target="_blank" rel="noopener noreferrer" class="shot-stage" aria-label="Open full-size screenshot">
+                <img id="pm-shot-main" src="" alt="" loading="lazy" />
+              </a>
+              <button id="pm-shot-prev" class="shot-arrow prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+              <button id="pm-shot-next" class="shot-arrow next" type="button" aria-label="Next screenshot">&#8250;</button>
+              <span id="pm-shot-count" class="shot-count"></span>
+            </div>
+            <div id="pm-shot-dots" class="shot-dots" aria-hidden="true"></div>
           </div>
-          <div class="modal-sec">
-            <h4>⚡ All Features</h4>
-            <div id="pm-features" class="bento-grid"></div>
+          <p id="pm-about" class="modal-overview"></p>
+          <div id="pm-metrics" class="modal-metrics"></div>
+          <div class="modal-block">
+            <h4>What's Inside</h4>
+            <div id="pm-features" class="editorial-rows"></div>
           </div>
-          <div class="modal-sec">
-            <h4>🛠️ Technologies Used</h4>
-            <ul id="pm-tech" class="tags"></ul>
+          <div class="modal-block">
+            <h4>Built With</h4>
+            <div id="pm-tech" class="editorial-stack"></div>
           </div>
         </div>
-        <div id="pm-actions" class="modal-foot"></div>
+        <div class="modal-foot">
+          <div class="modal-nav">
+            <button id="pm-prev" class="btn ghost sm" type="button">← Prev</button>
+            <button id="pm-next" class="btn ghost sm" type="button">Next →</button>
+          </div>
+          <div id="pm-actions" class="modal-cta"></div>
+        </div>
       </div>
     </div>
     <script src="js/main.js"></script>
